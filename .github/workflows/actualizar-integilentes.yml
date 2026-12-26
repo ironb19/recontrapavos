@@ -1,33 +1,38 @@
-name: Actualizar último episodio de Integilentes
+name: Actualizar último episodio de cada programa
 on:
   workflow_dispatch:
   schedule:
     - cron: "17 * * * *"
 permissions:
   contents: write
+concurrency:
+  group: actualizar-episodio
 jobs:
   actualizar:
+    # Freno de emergencia: variable PAUSAR_ACTUALIZACION = si, en Settings > Actions > Variables
+    if: ${{ vars.PAUSAR_ACTUALIZACION != 'si' }}
     runs-on: ubuntu-latest
     env:
       YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+      PROGRAMA_2: ${{ secrets.PROGRAMA_2 }}
     steps:
       - name: Comprobar configuración de YouTube
         if: ${{ env.YOUTUBE_API_KEY == '' }}
         run: echo "Pendiente de configurar el secreto YOUTUBE_API_KEY en Settings > Secrets and variables > Actions"
       - uses: actions/checkout@v4
         if: ${{ env.YOUTUBE_API_KEY != '' }}
-      - name: Consultar último episodio de la playlist
+      - name: Consultar el último episodio de cada playlist
         if: ${{ env.YOUTUBE_API_KEY != '' }}
         run: python3 scripts/actualizar_episodio.py
       - name: Guardar cambios si aparece un episodio nuevo
         if: ${{ env.YOUTUBE_API_KEY != '' }}
         run: |
-          if git diff --quiet -- data/ultimo-episodio.json; then
+          git add data img
+          if git diff --cached --quiet; then
             echo "Sin cambios"
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/ultimo-episodio.json
-          git commit -m "Actualizar último episodio de Integilentes"
+          git commit -m "Actualizar últimos episodios"
           git push
