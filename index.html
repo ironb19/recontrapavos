@@ -133,7 +133,7 @@
     <div class="an-lado">
       <img data-logo hidden alt="">
       <h2 data-si-abre="Cuéntanos tu anécdota.">Pronto podrás contarnos la tuya.</h2>
-      <p class="grande" data-si-abre="Escríbela y mándala. Es anónima.">Será por escrito y anónima.</p>
+      <p class="grande" data-si-abre="¿Te pasó algo que tus patas siempre te piden contar? Escríbelo acá. Solo para mayores de 18 años.">Podrás participar por escrito, sin poner tu nombre.</p>
     </div>
     <div>
     <div id="an-cerrado" class="tarjeta">
@@ -143,10 +143,24 @@
     <!-- Para cerrar el formulario, dejar data-receptor vacío. -->
     <form hidden id="form-anecdota" class="tarjeta" novalidate data-receptor="https://script.google.com/macros/s/AKfycby-ROEjhs3b5XVRVxrV6ZC3hnGaRo-c_GJKTSTpKNfHHB7beuU03SHHRULMVCN8_fig/exec" data-reglas="2026-12-26-c">
       <div hidden><label for="an-web">No llenar</label><input id="an-web" type="text" tabindex="-1" autocomplete="off"></div>
+      <div class="ideas" id="ideas" hidden>
+        <div class="ideas-opciones" role="group" aria-label="Elige cómo empezar" hidden>
+          <button type="button" aria-pressed="false" id="idea-semana">Tema de la semana</button>
+          <button type="button" aria-pressed="true" id="idea-libre">Quiero contar otra cosa</button>
+        </div>
+        <div class="ideas-ficha">
+          <div role="status" aria-atomic="true">
+            <h3 id="idea-pregunta">Cuenta lo que quieras</h3>
+            <p id="idea-pista" hidden></p>
+          </div>
+          <button type="button" id="idea-otra">Dame una idea</button>
+        </div>
+      </div>
       <label for="an-texto">Tu anécdota</label>
-      <p id="an-anonimo" class="ayuda">Es anónima. No pongas tu nombre, el de otras personas ni datos como teléfonos o direcciones.</p>
-      <textarea id="an-texto" aria-describedby="an-anonimo" name="anecdota" rows="6" maxlength="3000" placeholder="Todo empezó cuando…"></textarea>
+      <p id="an-guia">¿Qué pasó? ¿Cuándo se complicó? ¿Cómo terminó?</p>
+      <textarea id="an-texto" aria-describedby="an-guia an-anonimo" name="anecdota" rows="6" maxlength="3000" placeholder="Todo empezó cuando…"></textarea>
       <span class="cuenta" id="an-cuenta">0 de 3000</span>
+      <p id="an-anonimo">Evita nombres, teléfonos, direcciones y detalles que permitan reconocer a alguien.</p>
       <!-- Archivos apagados por ahora: para volver a usarlos, quitar hidden aquí, en las reglas y en el aviso -->
       <input hidden id="an-archivos" type="file" accept="audio/*,video/*,image/*" multiple class="oculto-visual" aria-describedby="an-ayuda">
       <label hidden for="an-archivos" class="btn amarillo adjuntar">+ Audio, video o foto</label>

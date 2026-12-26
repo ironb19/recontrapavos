@@ -315,3 +315,21 @@ dialog ul{list-style:square;padding-left:22px}
 #an-cerrado p{margin:0}
 .mini-gorra{flex:none}
 @media(max-width:360px){.cabecera{gap:8px;padding-inline:12px}.marca{gap:7px;font-size:17px}.mini-gorra{width:38px}#menu-boton{padding-inline:11px}.mas-ig{padding:8px}.mas-ig b{font-size:19px}.mas-ig span{font-size:13px;overflow-wrap:anywhere}}
+
+/* Anécdotas: los controles de inspiración nunca envían el formulario. */
+.ideas{margin-bottom:24px;box-shadow:4px 4px #000;background:var(--naranja);border:3px solid}
+.ideas-opciones{display:grid;grid-template-columns:1fr 1fr}
+.ideas button{min-height:50px;padding:8px;cursor:pointer;color:black;background:var(--claro);font:700 15px/1.25 var(--txt);border:0;overflow-wrap:anywhere}
+.ideas button:focus-visible{outline:3px solid #1339ab;outline-offset:-5px}
+.ideas-opciones button+button{border-left:3px solid}
+.ideas button[aria-pressed=false]{box-shadow:inset 0 -3px}
+.ideas button[aria-pressed=true]{background:var(--naranja)}
+.ideas-ficha{padding:clamp(13px,2vw,24px)}
+.ideas-ficha h3{font-size:clamp(19px,2vw,26px);line-height:1.16;text-wrap:pretty;overflow-wrap:anywhere}
+.ideas-ficha p,#an-guia,#an-anonimo{font:400 16px/1.42 var(--frase)}
+.ideas-ficha p{margin-top:10px}
+#idea-otra{border:3px solid;box-shadow:3px 3px;margin:15px 0 3px;padding-inline:14px;text-transform:uppercase}
+#idea-otra:active{translate:3px 3px;box-shadow:none}
+#an-guia{margin:4px 0}
+#an-anonimo{color:#403731}
+@media(max-width:360px){.ideas-opciones button{font-size:14px;padding:8px 4px}}

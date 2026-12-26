@@ -1,0 +1,28 @@
+{
+  "semanas": [
+    {
+      "desde": "2026-12-26",
+      "hasta": "2027-01-08",
+      "pregunta": "¿Qué roche pasaste por mandar un mensaje al chat equivocado?",
+      "pista": "¿Fue un audio, una captura o un mensaje? ¿Cómo saliste de esa?"
+    },
+    {
+      "desde": "2027-01-09",
+      "hasta": "2027-01-15",
+      "pregunta": "¿Qué excusa inventaste y cómo te descubrieron?",
+      "pista": "¿Qué detalle te delató?"
+    },
+    {
+      "desde": "2027-01-16",
+      "hasta": "2027-01-22",
+      "pregunta": "¿Qué pasó cuando te tocó hacer todo el trabajo en grupo?",
+      "pista": "¿Qué hizo el que recién apareció al final?"
+    },
+    {
+      "desde": "2027-01-23",
+      "hasta": "2027-01-29",
+      "pregunta": "¿Cuándo te hiciste el que sabía y te salió mal?",
+      "pista": "¿En qué momento ya no había vuelta atrás?"
+    }
+  ]
+}

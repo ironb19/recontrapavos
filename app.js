@@ -558,3 +558,52 @@
     d.addEventListener('click', e => { if (e.target === d) d.close(); });
   });
 }
+
+/* La guía es opcional. No modifica el relato ni los datos del envío. */
+(async function iniciarIdeas() {
+  const panel = document.getElementById('ideas');
+  if (!panel || panel.closest('form').hidden) return;
+  const semana = panel.querySelector('#idea-semana');
+  const libre = panel.querySelector('#idea-libre');
+  const otra = panel.querySelector('#idea-otra');
+  const pregunta = panel.querySelector('#idea-pregunta');
+  const pista = panel.querySelector('#idea-pista');
+  const ideas = [
+    '¿Qué fue lo más absurdo que te pasó en clase?',
+    '¿Cuál fue tu encuentro más incómodo con tu ex?',
+    '¿Qué plan con tus patas salió al revés?',
+    '¿Qué diste por perdido y apareció donde menos pensabas?'
+  ];
+  let indice = -1;
+  let tema;
+  function mostrar(semanal) {
+    semana.setAttribute('aria-pressed', String(semanal));
+    libre.setAttribute('aria-pressed', String(!semanal));
+    otra.hidden = semanal;
+    pregunta.textContent = semanal ? tema.pregunta : ideas[indice] || 'Cuenta lo que quieras';
+    pista.textContent = semanal && typeof tema.pista === 'string' ? tema.pista : '';
+    pista.hidden = !pista.textContent;
+  }
+  otra.onclick = () => {
+    indice = (indice + 1) % ideas.length;
+    otra.textContent = 'Dame otra idea';
+    mostrar(false);
+  };
+  semana.onclick = () => mostrar(true);
+  libre.onclick = () => mostrar(false);
+  panel.hidden = false;
+  try {
+    const respuesta = await fetch('data/tema-semana.json', {cache:'no-cache'});
+    if (!respuesta.ok) return;
+    const datos = await respuesta.json();
+    const fecha = new Intl.DateTimeFormat('sv-SE', {timeZone:'America/Lima',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+    tema = datos.semanas.find(s => s.desde <= fecha && fecha <= s.hasta &&
+      typeof s.pregunta === 'string' && s.pregunta.trim());
+    if (!tema) return;
+    semana.parentElement.hidden = false;
+    if (indice === -1 && !panel.closest('form').matches(':focus-within') &&
+        !document.getElementById('an-texto').value) mostrar(true);
+  } catch {
+    // Si falla el calendario, la opción libre sigue disponible.
+  }
+})();
